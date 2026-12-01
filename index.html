@@ -751,6 +751,48 @@ section.block{margin-bottom:22px;}
         </div>
       </div>
 
+      <div class="product">
+        <div class="pimg" style="background:#FFD6E0"></div>
+        <div class="product-info">
+          <p class="pname">טראפלס טבעוני - קקאו</p>
+          <p class="pdesc">צנצנת טראפלס טבעוניים בעבודת יד.</p>
+          <p class="pprice">15 ש"ח לצנצנת</p>
+        </div>
+        <div class="stepper">
+          <button type="button" data-action="dec" data-product="truffleCocoa" aria-label="הפחתת כמות טראפלס טבעוני - קקאו">−</button>
+          <span class="qty" id="qtyTruffleCocoa">0</span>
+          <button type="button" data-action="inc" data-product="truffleCocoa" aria-label="הוספת כמות טראפלס טבעוני - קקאו">+</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="pimg" style="background:#FFD6E0"></div>
+        <div class="product-info">
+          <p class="pname">טראפלס טבעוני - קוקוס</p>
+          <p class="pdesc">צנצנת טראפלס טבעוניים בעבודת יד.</p>
+          <p class="pprice">15 ש"ח לצנצנת</p>
+        </div>
+        <div class="stepper">
+          <button type="button" data-action="dec" data-product="truffleCoconut" aria-label="הפחתת כמות טראפלס טבעוני - קוקוס">−</button>
+          <span class="qty" id="qtyTruffleCoconut">0</span>
+          <button type="button" data-action="inc" data-product="truffleCoconut" aria-label="הוספת כמות טראפלס טבעוני - קוקוס">+</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="pimg" style="background:#FFD6E0"></div>
+        <div class="product-info">
+          <p class="pname">טראפלס טבעוני - פיסטוק</p>
+          <p class="pdesc">צנצנת טראפלס טבעוניים בעבודת יד.</p>
+          <p class="pprice">15 ש"ח לצנצנת</p>
+        </div>
+        <div class="stepper">
+          <button type="button" data-action="dec" data-product="trufflePistachio" aria-label="הפחתת כמות טראפלס טבעוני - פיסטוק">−</button>
+          <span class="qty" id="qtyTrufflePistachio">0</span>
+          <button type="button" data-action="inc" data-product="trufflePistachio" aria-label="הוספת כמות טראפלס טבעוני - פיסטוק">+</button>
+        </div>
+      </div>
+
 
       <!-- טארט לימון הוסתר ב-2026-10-08 לפי בקשת שיר. להחזרה: למחוק את ה-display:none ואת ההערה הזו -->
       <div class="product" style="display:none">
@@ -872,7 +914,7 @@ section.block{margin-bottom:22px;}
       PRICE_CRUMBLE_LOTUS = 34, PRICE_CRYSTAL = 39, PRICE_LEMON_TART = 38, PRICE_FRUIT_TRAY = 199, DELIVERY_FEE = 20;
 
   var state = {
-    sinabon: 0, sinabonFamily: 0, babka: 0, babkaAlmond: 0, crumble: 0, crumbleBueno: 0, crumbleNutella: 0, crumbleOreo: 0, bhMaple: 0, bhMarble: 0, bhChoc: 0, bhCinnamon: 0, bhVanLemon: 0, brownie: 0, crystalRaffaello: 0, crystalWhite: 0, crystalNutella: 0, cornflakes: 0,
+    sinabon: 0, sinabonFamily: 0, babka: 0, babkaAlmond: 0, crumble: 0, crumbleBueno: 0, crumbleNutella: 0, crumbleOreo: 0, bhMaple: 0, bhMarble: 0, bhChoc: 0, bhCinnamon: 0, bhVanLemon: 0, brownie: 0, truffleCocoa: 0, truffleCoconut: 0, trufflePistachio: 0, crystalRaffaello: 0, crystalWhite: 0, crystalNutella: 0, cornflakes: 0,
     crumbleLotus: 0, crystalMango: 0, crystalBuono: 0, crystalLotus: 0, crystalMilkChoc: 0, crystalTiramisu: 0, lemonTart: 0, fruitTray: 0,
     method: 'pickup', orderDate: null
   };
@@ -963,7 +1005,8 @@ section.block{margin-bottom:22px;}
       Math.floor(yeast / 2) * 89 + (yeast % 2) * PRICE_BABKA +
       Math.floor(crystals / 2) * 69 + (crystals % 2) * PRICE_CRYSTAL +
       Math.floor(bach / 2) * 70 + (bach % 2) * 45 +
-      state.brownie * 45 + state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55;
+      state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55;
     var deals = [];
     function n(k){ return k > 1 ? k + ' × ' : ''; }
     if(best.boxes) deals.push(n(best.boxes) + 'מארז שישי (2 סינבון + 2 קראמבל) ב-99');
@@ -972,7 +1015,8 @@ section.block{margin-bottom:22px;}
     if(bach >= 2) deals.push(n(Math.floor(bach / 2)) + '2 בחושות ב-70');
     if(crystals >= 2) deals.push(n(Math.floor(crystals / 2)) + '2 קריסטליות ב-69');
     var full = state.sinabon * PRICE_SINABON + crumbles * PRICE_CRUMBLE + yeast * PRICE_BABKA + crystals * PRICE_CRYSTAL + bach * 45 +
-      state.brownie * 45 + state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55;
+      state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55;
     return { total: t, deals: deals, saved: full - t };
   }
 
@@ -982,7 +1026,7 @@ section.block{margin-bottom:22px;}
     qtySinabonEl.textContent = state.sinabon;
     qtyBabkaEl.textContent = state.babka;
     qtyBabkaAlmondEl.textContent = state.babkaAlmond;
-    ['bhCinnamon', 'bhVanLemon', 'brownie', 'crystalRaffaello', 'crystalWhite', 'crystalNutella', 'crystalMilkChoc', 'sinabonFamily', 'crumbleBueno', 'crumbleNutella', 'crumbleOreo', 'bhMaple', 'bhMarble', 'bhChoc'].forEach(function(k){ document.getElementById('qty' + k.charAt(0).toUpperCase() + k.slice(1)).textContent = state[k]; });
+    ['truffleCocoa', 'truffleCoconut', 'trufflePistachio', 'bhCinnamon', 'bhVanLemon', 'brownie', 'crystalRaffaello', 'crystalWhite', 'crystalNutella', 'crystalMilkChoc', 'sinabonFamily', 'crumbleBueno', 'crumbleNutella', 'crumbleOreo', 'bhMaple', 'bhMarble', 'bhChoc'].forEach(function(k){ document.getElementById('qty' + k.charAt(0).toUpperCase() + k.slice(1)).textContent = state[k]; });
     qtyCrumbleEl.textContent = state.crumble;
     qtyCornflakesEl.textContent = state.cornflakes;
     qtyCrumbleLotusEl.textContent = state.crumbleLotus;
@@ -1031,7 +1075,7 @@ section.block{margin-bottom:22px;}
     var phone = document.getElementById('phone').value.trim();
     if(!state.orderDate) return { msg: 'נא לבחור לאיזה תאריך ההזמנה' };
     if(state.orderDate === 'other' && !otherDateInput.value.trim()) return { msg: 'נא לציין לאיזה יום שישי ההזמנה', field: otherDateInput };
-    var totalItems = state.bhCinnamon + state.bhVanLemon + state.brownie + state.crystalRaffaello + state.crystalWhite + state.crystalNutella + state.sinabonFamily + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.bhMaple + state.bhMarble + state.bhChoc +
+    var totalItems = state.truffleCocoa + state.truffleCoconut + state.trufflePistachio + state.bhCinnamon + state.bhVanLemon + state.brownie + state.crystalRaffaello + state.crystalWhite + state.crystalNutella + state.sinabonFamily + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.bhMaple + state.bhMarble + state.bhChoc +
       state.sinabon + state.babka + state.babkaAlmond + state.crumble + state.cornflakes +
       state.crumbleLotus + state.crystalMango + state.crystalBuono + state.crystalLotus + state.crystalMilkChoc + state.crystalTiramisu + state.lemonTart + state.fruitTray;
     if(totalItems === 0) return { msg: 'צריך לבחור לפחות מוצר אחד' };
@@ -1085,6 +1129,9 @@ section.block{margin-bottom:22px;}
       qtyBhCinnamon: String(state.bhCinnamon),
       qtyBhVanLemon: String(state.bhVanLemon),
       qtyBrownie: String(state.brownie),
+      qtyTruffleCocoa: String(state.truffleCocoa),
+      qtyTruffleCoconut: String(state.truffleCoconut),
+      qtyTrufflePistachio: String(state.trufflePistachio),
       qtyCrystalRaffaello: String(state.crystalRaffaello),
       qtyCrystalWhite: String(state.crystalWhite),
       qtyCrystalNutella: String(state.crystalNutella),
@@ -1126,6 +1173,9 @@ section.block{margin-bottom:22px;}
     if(state.bhCinnamon) lines.push(state.bhCinnamon + ' × בחושת קינמון ללא סוכר');
     if(state.bhVanLemon) lines.push(state.bhVanLemon + ' × בחושת וניל לימון ללא סוכר');
     if(state.brownie) lines.push(state.brownie + ' × בראוניז פאדג\' מיקס שוקולדים');
+    if(state.truffleCocoa) lines.push(state.truffleCocoa + ' × טראפלס טבעוני קקאו');
+    if(state.truffleCoconut) lines.push(state.truffleCoconut + ' × טראפלס טבעוני קוקוס');
+    if(state.trufflePistachio) lines.push(state.trufflePistachio + ' × טראפלס טבעוני פיסטוק');
     if(state.crystalRaffaello) lines.push(state.crystalRaffaello + ' × קריסטלית רפאלו');
     if(state.crystalWhite) lines.push(state.crystalWhite + ' × קריסטלית שוקולד לבן');
     if(state.crystalNutella) lines.push(state.crystalNutella + ' × קריסטלית נוטלה');
