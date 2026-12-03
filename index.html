@@ -561,6 +561,34 @@ section.block{margin-bottom:22px;}
       </div>
 
       <div class="product">
+        <img class="pimg" src="prod_ck_amst.jpg" alt="קוקיז אמסטרדם">
+        <div class="product-info">
+          <p class="pname">קוקיז אמסטרדם <span style="display:inline-block;font-size:11px;color:#fff;background:#d81b60;border-radius:20px;padding:1px 8px;vertical-align:middle">חדש!</span></p>
+          <p class="pdesc">קוקיז שוקולד מריר עשיר עם ליבת שוקולד לבן נמסה.</p>
+          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+        </div>
+        <div class="stepper">
+          <button type="button" data-action="dec" data-product="cookieAmst" aria-label="הפחתת כמות קוקיז אמסטרדם">−</button>
+          <span class="qty" id="qtyCookieAmst">0</span>
+          <button type="button" data-action="inc" data-product="cookieAmst" aria-label="הוספת כמות קוקיז אמסטרדם">+</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img class="pimg" src="prod_ck_milk.jpg" alt="קוקיז שוקולד חלב ואגוזים">
+        <div class="product-info">
+          <p class="pname">קוקיז שוקולד חלב ואגוזים <span style="display:inline-block;font-size:11px;color:#fff;background:#d81b60;border-radius:20px;padding:1px 8px;vertical-align:middle">חדש!</span></p>
+          <p class="pdesc">קוקיז חמאה עם שוקולד חלב, אגוזים וליבת שוקולד לבן.</p>
+          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+        </div>
+        <div class="stepper">
+          <button type="button" data-action="dec" data-product="cookieMilk" aria-label="הפחתת כמות קוקיז שוקולד חלב ואגוזים">−</button>
+          <span class="qty" id="qtyCookieMilk">0</span>
+          <button type="button" data-action="inc" data-product="cookieMilk" aria-label="הוספת כמות קוקיז שוקולד חלב ואגוזים">+</button>
+        </div>
+      </div>
+
+      <div class="product">
         <img class="pimg" src="prod_cry_mango.jpg" alt="קריסטלית מוס שמנת מנגו">
         <div class="product-info">
           <p class="pname">קריסטלית מוס שמנת - מנגו</p>
@@ -914,7 +942,7 @@ section.block{margin-bottom:22px;}
       PRICE_CRUMBLE_LOTUS = 34, PRICE_CRYSTAL = 39, PRICE_LEMON_TART = 38, PRICE_FRUIT_TRAY = 199, DELIVERY_FEE = 20;
 
   var state = {
-    sinabon: 0, sinabonFamily: 0, babka: 0, babkaAlmond: 0, crumble: 0, crumbleBueno: 0, crumbleNutella: 0, crumbleOreo: 0, bhMaple: 0, bhMarble: 0, bhChoc: 0, bhCinnamon: 0, bhVanLemon: 0, brownie: 0, truffleCocoa: 0, truffleCoconut: 0, trufflePistachio: 0, crystalRaffaello: 0, crystalWhite: 0, crystalNutella: 0, cornflakes: 0,
+    sinabon: 0, sinabonFamily: 0, babka: 0, babkaAlmond: 0, crumble: 0, crumbleBueno: 0, crumbleNutella: 0, crumbleOreo: 0, cookieAmst: 0, cookieMilk: 0, bhMaple: 0, bhMarble: 0, bhChoc: 0, bhCinnamon: 0, bhVanLemon: 0, brownie: 0, truffleCocoa: 0, truffleCoconut: 0, trufflePistachio: 0, crystalRaffaello: 0, crystalWhite: 0, crystalNutella: 0, cornflakes: 0,
     crumbleLotus: 0, crystalMango: 0, crystalBuono: 0, crystalLotus: 0, crystalMilkChoc: 0, crystalTiramisu: 0, lemonTart: 0, fruitTray: 0,
     method: 'pickup', orderDate: null
   };
@@ -989,7 +1017,7 @@ section.block{margin-bottom:22px;}
   };
 
   function calcDeals(){
-    var crumbles = state.crumble + state.cornflakes + state.crumbleLotus + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo;
+    var crumbles = state.crumble + state.cornflakes + state.crumbleLotus + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.cookieAmst + state.cookieMilk;
     var bach = state.bhMaple + state.bhMarble + state.bhChoc + state.bhCinnamon + state.bhVanLemon;
     var yeast = state.babka + state.babkaAlmond;
     var crystals = state.crystalMango + state.crystalBuono + state.crystalLotus + state.crystalMilkChoc + state.crystalTiramisu +
@@ -1026,7 +1054,7 @@ section.block{margin-bottom:22px;}
     qtySinabonEl.textContent = state.sinabon;
     qtyBabkaEl.textContent = state.babka;
     qtyBabkaAlmondEl.textContent = state.babkaAlmond;
-    ['truffleCocoa', 'truffleCoconut', 'trufflePistachio', 'bhCinnamon', 'bhVanLemon', 'brownie', 'crystalRaffaello', 'crystalWhite', 'crystalNutella', 'crystalMilkChoc', 'sinabonFamily', 'crumbleBueno', 'crumbleNutella', 'crumbleOreo', 'bhMaple', 'bhMarble', 'bhChoc'].forEach(function(k){ document.getElementById('qty' + k.charAt(0).toUpperCase() + k.slice(1)).textContent = state[k]; });
+    ['truffleCocoa', 'truffleCoconut', 'trufflePistachio', 'bhCinnamon', 'bhVanLemon', 'brownie', 'crystalRaffaello', 'crystalWhite', 'crystalNutella', 'crystalMilkChoc', 'sinabonFamily', 'crumbleBueno', 'crumbleNutella', 'crumbleOreo', 'cookieAmst', 'cookieMilk', 'bhMaple', 'bhMarble', 'bhChoc'].forEach(function(k){ document.getElementById('qty' + k.charAt(0).toUpperCase() + k.slice(1)).textContent = state[k]; });
     qtyCrumbleEl.textContent = state.crumble;
     qtyCornflakesEl.textContent = state.cornflakes;
     qtyCrumbleLotusEl.textContent = state.crumbleLotus;
@@ -1075,7 +1103,7 @@ section.block{margin-bottom:22px;}
     var phone = document.getElementById('phone').value.trim();
     if(!state.orderDate) return { msg: 'נא לבחור לאיזה תאריך ההזמנה' };
     if(state.orderDate === 'other' && !otherDateInput.value.trim()) return { msg: 'נא לציין לאיזה יום שישי ההזמנה', field: otherDateInput };
-    var totalItems = state.truffleCocoa + state.truffleCoconut + state.trufflePistachio + state.bhCinnamon + state.bhVanLemon + state.brownie + state.crystalRaffaello + state.crystalWhite + state.crystalNutella + state.sinabonFamily + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.bhMaple + state.bhMarble + state.bhChoc +
+    var totalItems = state.truffleCocoa + state.truffleCoconut + state.trufflePistachio + state.bhCinnamon + state.bhVanLemon + state.brownie + state.crystalRaffaello + state.crystalWhite + state.crystalNutella + state.sinabonFamily + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.cookieAmst + state.cookieMilk + state.bhMaple + state.bhMarble + state.bhChoc +
       state.sinabon + state.babka + state.babkaAlmond + state.crumble + state.cornflakes +
       state.crumbleLotus + state.crystalMango + state.crystalBuono + state.crystalLotus + state.crystalMilkChoc + state.crystalTiramisu + state.lemonTart + state.fruitTray;
     if(totalItems === 0) return { msg: 'צריך לבחור לפחות מוצר אחד' };
@@ -1142,7 +1170,7 @@ section.block{margin-bottom:22px;}
       qtyCrystalTiramisu: String(state.crystalTiramisu),
       qtyLemonTart: String(state.lemonTart),
       qtyFruitTray: String(state.fruitTray),
-      note: note,
+      note: [state.cookieAmst ? state.cookieAmst + ' × קוקיז אמסטרדם' : '', state.cookieMilk ? state.cookieMilk + ' × קוקיז שוקולד חלב ואגוזים' : '', note].filter(Boolean).join(' | '),
       total: String(total)
     });
 
@@ -1167,6 +1195,8 @@ section.block{margin-bottom:22px;}
     if(state.crumbleLotus) lines.push(state.crumbleLotus + ' × קראמבל קראנץ\' לוטוס');
     if(state.cornflakes) lines.push(state.cornflakes + ' × קראמבל קראנץ\' קורנפלקס');
     if(state.crumbleOreo) lines.push(state.crumbleOreo + ' × קראמבל אוראו');
+    if(state.cookieAmst) lines.push(state.cookieAmst + ' × קוקיז אמסטרדם');
+    if(state.cookieMilk) lines.push(state.cookieMilk + ' × קוקיז שוקולד חלב ואגוזים');
     if(state.bhMaple) lines.push(state.bhMaple + ' × בחושת מייפל אגוזים');
     if(state.bhMarble) lines.push(state.bhMarble + ' × בחושת עוגת שיש');
     if(state.bhChoc) lines.push(state.bhChoc + ' × בחושת שוקולד גנאש וסוכריות');
