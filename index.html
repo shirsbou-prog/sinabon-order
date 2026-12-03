@@ -140,6 +140,10 @@ section.block{margin-bottom:22px;}
   flex:none;
 }
 
+.product.soldout .pimg{filter:grayscale(1);opacity:.55}
+.product.soldout .pname,.product.soldout .pdesc,.product.soldout .pprice{opacity:.55}
+.product.soldout .stepper{opacity:.35;pointer-events:none}
+.soldtag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#fff;background:#d81b60;border-radius:20px;padding:3px 12px}
 .product{
   background:var(--surface);
   border:1px solid var(--border);
@@ -1088,9 +1092,20 @@ section.block{margin-bottom:22px;}
     otherDateField.classList.toggle('hidden', state.orderDate !== 'other');
   }
 
+  // ===== מלאי: מוצרים שאזלו. להוספה/הסרה רק לערוך את הרשימה הזו =====
+  var SOLD_OUT = ['crystalRaffaello'];
+  SOLD_OUT.forEach(function(k){
+    var b = document.querySelector('.stepper button[data-product="' + k + '"]'); if(!b) return;
+    var card = b.closest('.product'); card.classList.add('soldout');
+    card.querySelectorAll('.stepper button').forEach(function(x){ x.disabled = true; });
+    var t = document.createElement('div'); t.className = 'soldtag'; t.textContent = 'אזל מהמלאי, יתחדש בקרוב!';
+    card.querySelector('.product-info').appendChild(t);
+  });
+
   document.querySelectorAll('.stepper button').forEach(function(btn){
     btn.addEventListener('click', function(){
       var product = btn.getAttribute('data-product');
+      if(SOLD_OUT.indexOf(product) >= 0) return;
       var action = btn.getAttribute('data-action');
       var delta = action === 'inc' ? 1 : -1;
       state[product] = Math.max(0, Math.min(20, state[product] + delta));
