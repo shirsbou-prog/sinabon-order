@@ -859,21 +859,21 @@ section.block{margin-bottom:22px;}
           <input type="radio" name="method" value="pickup" id="methodPickup" checked>
           <div>
             <div class="mtitle">איסוף מהקונדיטוריה</div>
-            <div class="mdesc">סמטת הבוקרים 5, מושב מזור · 10:00 עד 12:00</div>
+            <div class="mdesc" id="descPickup">סמטת הבוקרים 5, מושב מזור · 10:00 עד 12:00</div>
           </div>
         </label>
         <label class="method" id="methodNachalimLabel">
           <input type="radio" name="method" value="nachalim" id="methodNachalim">
           <div>
             <div class="mtitle">איסוף מהדוכן בנחלים</div>
-            <div class="mdesc">ארץ זבת חלב, מחלבת מרקוביץ · 08:30 עד 13:00</div>
+            <div class="mdesc" id="descNachalim">ארץ זבת חלב, מחלבת מרקוביץ · 08:30 עד 13:00</div>
           </div>
         </label>
         <label class="method" id="methodMazorLabel">
           <input type="radio" name="method" value="mazor" id="methodMazor">
           <div>
             <div class="mtitle">איסוף מהדוכן במזור</div>
-            <div class="mdesc">ליד הצרכנייה · 08:00 עד 13:00</div>
+            <div class="mdesc" id="descMazor">ליד הצרכנייה · 08:00 עד 13:00</div>
           </div>
         </label>
         <!-- משלוח הוסר ב-2026-10-13 לפי בקשת שיר ("כרגע"). להחזרה: למחוק את ה-display:none ואת ה-disabled, ואת ההערה הזו -->
@@ -1015,6 +1015,16 @@ section.block{margin-bottom:22px;}
     nachalim: 'איסוף מהדוכן בנחלים, ארץ זבת חלב (08:30-13:00)',
     mazor: 'איסוף מהדוכן במזור ליד הצרכנייה (08:00-13:00)'
   };
+  // one-off hours for Friday 4.12 (Hanukkah, rain): turns off by itself from Saturday 5.12, regular hours come back
+  if(NEAREST_FRIDAY === '4.12'){
+    PLACES.pickup = 'איסוף מהקונדיטוריה, סמטת הבוקרים 5 מזור (09:00-11:00)';
+    PLACES.nachalim = 'איסוף מהדוכן בנחלים, ארץ זבת חלב (08:00-13:00)';
+    document.getElementById('descPickup').textContent = 'סמטת הבוקרים 5, מושב מזור · 09:00 עד 11:00';
+    document.getElementById('descNachalim').textContent = 'ארץ זבת חלב, מחלבת מרקוביץ · 08:00 עד 13:00';
+    document.getElementById('descMazor').textContent = 'הדוכן במזור לא פועל בשישי 4.12';
+    document.getElementById('methodMazor').disabled = true;
+    document.getElementById('methodMazorLabel').style.opacity = '.5';
+  }
 
   function calcDeals(){
     var crumbles = state.crumble + state.cornflakes + state.crumbleLotus + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.cookieAmst + state.cookieMilk;
