@@ -565,7 +565,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קוקיז אמסטרדם <span style="display:inline-block;font-size:11px;color:#fff;background:#d81b60;border-radius:20px;padding:1px 8px;vertical-align:middle">חדש!</span></p>
           <p class="pdesc">קוקיז שוקולד מריר עשיר עם ליבת שוקולד לבן נמסה.</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">22 ש"ח ליחידה</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="cookieAmst" aria-label="הפחתת כמות קוקיז אמסטרדם">−</button>
@@ -579,7 +579,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קוקיז שוקולד חלב ואגוזים <span style="display:inline-block;font-size:11px;color:#fff;background:#d81b60;border-radius:20px;padding:1px 8px;vertical-align:middle">חדש!</span></p>
           <p class="pdesc">קוקיז חמאה עם שוקולד חלב, אגוזים וליבת שוקולד לבן.</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">22 ש"ח ליחידה</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="cookieMilk" aria-label="הפחתת כמות קוקיז שוקולד חלב ואגוזים">−</button>
@@ -1027,7 +1027,8 @@ section.block{margin-bottom:22px;}
   }
 
   function calcDeals(){
-    var crumbles = state.crumble + state.cornflakes + state.crumbleLotus + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.cookieAmst + state.cookieMilk;
+    var crumbles = state.crumble + state.cornflakes + state.crumbleLotus + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo;
+    var newCookies = state.cookieAmst + state.cookieMilk;
     var bach = state.bhMaple + state.bhMarble + state.bhChoc + state.bhCinnamon + state.bhVanLemon;
     var yeast = state.babka + state.babkaAlmond;
     var crystals = state.crystalMango + state.crystalBuono + state.crystalLotus + state.crystalMilkChoc + state.crystalTiramisu +
@@ -1044,7 +1045,7 @@ section.block{margin-bottom:22px;}
       Math.floor(crystals / 2) * 69 + (crystals % 2) * PRICE_CRYSTAL +
       Math.floor(bach / 2) * 70 + (bach % 2) * 45 +
       state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
-      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55;
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + newCookies * 22;
     var deals = [];
     function n(k){ return k > 1 ? k + ' × ' : ''; }
     if(best.boxes) deals.push(n(best.boxes) + 'מארז שישי (2 סינבון + 2 קראמבל) ב-99');
@@ -1054,7 +1055,7 @@ section.block{margin-bottom:22px;}
     if(crystals >= 2) deals.push(n(Math.floor(crystals / 2)) + '2 קריסטליות ב-69');
     var full = state.sinabon * PRICE_SINABON + crumbles * PRICE_CRUMBLE + yeast * PRICE_BABKA + crystals * PRICE_CRYSTAL + bach * 45 +
       state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
-      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55;
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + newCookies * 22;
     return { total: t, deals: deals, saved: full - t };
   }
 
