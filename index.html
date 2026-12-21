@@ -374,6 +374,21 @@ section.block{margin-bottom:22px;}
   }
   body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(var(--bg-tint),var(--bg-tint)), url('bg.png') center / cover no-repeat}
+  .promo-banner{
+    background:linear-gradient(135deg,var(--brand-pink) 0%, var(--gold-soft) 100%);
+    border:2px solid var(--gold);
+    border-radius:16px;
+    padding:14px 16px;
+    margin:14px 0 16px;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .promo-banner .pb-tag{
+    display:inline-block;background:var(--gold);color:#fff;font-weight:800;font-size:12px;
+    border-radius:999px;padding:3px 12px;margin-bottom:6px;letter-spacing:.5px;
+  }
+  .promo-banner .pb-title{font-weight:800;font-size:19px;color:var(--ink)}
+  .promo-banner .pb-sub{font-size:13.5px;color:var(--ink-soft);margin-top:3px}
 </style>
 
 </head>
@@ -424,7 +439,9 @@ section.block{margin-bottom:22px;}
       <div class="deals">
         <div class="deals-t">מבצעי שישי</div>
         <div>מארז שישי: 2 סינבון + 2 קראמבל קוקיז ב-99 ש"ח</div>
+        <div>2 קראמבל קוקיז ב-60 ש"ח</div>
         <div>מארז רביעיית קראמבל קוקיז ב-110 ש"ח</div>
+        <div>3 קוקיז ניו יורק ב-55 ש"ח</div>
         <div>2 עוגות שמרים ב-89 ש"ח</div>
         <div>2 בחושות ב-70 ש"ח</div>
         <div>2 קריסטליות ב-69 ש"ח</div>
@@ -492,7 +509,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קראמבל קוקיז בואנו (מהדרין)</p>
           <p class="pdesc">בצק עוגיות על בסיס חמאה, מטבעות שוקולד חלב בתוך הבצק, ליבת קרם בואנו, טופינג קרם בואנו ואגוזי לוז קלויים מסוכרים וגרוסים (קרוקנט).</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">34 ש"ח ליחידה · זוג ב-60 ש"ח · רביעייה ב-110 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="crumbleBueno" aria-label="הפחתת כמות קראמבל קוקיז בואנו (מהדרין)">−</button>
@@ -506,7 +523,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קראמבל קוקיז נוטלה (מהדרין)</p>
           <p class="pdesc">בצק עוגיות על בסיס חמאה, מטבעות שוקולד חלב בתוך הבצק, ליבת נוטלה, טופינג נוטלה ופניני שוקולד לבן וחלב.</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">34 ש"ח ליחידה · זוג ב-60 ש"ח · רביעייה ב-110 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="crumbleNutella" aria-label="הפחתת כמות קראמבל קוקיז נוטלה (מהדרין)">−</button>
@@ -520,7 +537,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קראמבל קוקיז פרלינה לוז</p>
           <p class="pdesc">בצק עוגיות על בסיס חמאה, שוקולד חלב, ליבת לוז, טופינג פרלינה לוז ואגוזי לוז קלויים.</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">34 ש"ח ליחידה · זוג ב-60 ש"ח · רביעייה ב-110 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="crumble" aria-label="הפחתת כמות קראמבל קוקיז פרלינה לוז">−</button>
@@ -534,7 +551,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קראמבל קוקיז קראנץ' לוטוס</p>
           <p class="pdesc">בצק עוגיות על בסיס חמאה, שבבי שוקולד לבן וליבת שוקולד לבן רך. טופינג קראנץ' לוטוס.</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">34 ש"ח ליחידה · זוג ב-60 ש"ח · רביעייה ב-110 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="crumbleLotus" aria-label="הפחתת כמות קראמבל קוקיז קראנץ' לוטוס">−</button>
@@ -548,7 +565,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קראמבל קוקיז קראנץ' קורנפלקס</p>
           <p class="pdesc">בצק עוגיות על בסיס חמאה, שבבי שוקולד לבן וליבת שוקולד לבן רך. טופינג קראנץ' קורנפלקס.</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">34 ש"ח ליחידה · זוג ב-60 ש"ח · רביעייה ב-110 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="cornflakes" aria-label="הפחתת כמות קראמבל קוקיז קראנץ' קורנפלקס">−</button>
@@ -562,7 +579,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קראמבל קוקיז אוראו</p>
           <p class="pdesc">בצק עוגיות על בסיס חמאה, מטבעות שוקולד לבן בתוך הבצק, ליבת שוקולד לבן, טופינג קרם אוראו, עוגיית אוראו, פירורי אוראו וזילוף שוקולד לבן.</p>
-          <p class="pprice">34 ש"ח ליחידה · רביעייה ב-110 ש"ח</p>
+          <p class="pprice">34 ש"ח ליחידה · זוג ב-60 ש"ח · רביעייה ב-110 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="crumbleOreo" aria-label="הפחתת כמות קראמבל קוקיז אוראו">−</button>
@@ -571,12 +588,18 @@ section.block{margin-bottom:22px;}
         </div>
       </div>
 
+      <div class="promo-banner">
+        <span class="pb-tag">מבצע חדש!</span>
+        <div class="pb-title">קוקיז ניו יורק · 19 ₪ ליחידה</div>
+        <div class="pb-sub">3 יחידות ב-55 ₪ בלבד!!</div>
+      </div>
+
       <div class="product">
         <img class="pimg" src="prod_ck_amst.jpg" alt="קוקיז אמסטרדם">
         <div class="product-info">
           <p class="pname">קוקיז אמסטרדם <span style="display:inline-block;font-size:11px;color:#fff;background:#d81b60;border-radius:20px;padding:1px 8px;vertical-align:middle">חדש!</span></p>
           <p class="pdesc">קוקיז שוקולד מריר עשיר עם ליבת שוקולד לבן נמסה.</p>
-          <p class="pprice">22 ש"ח ליחידה</p>
+          <p class="pprice">19 ש"ח ליחידה · 3 ב-55 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="cookieAmst" aria-label="הפחתת כמות קוקיז אמסטרדם">−</button>
@@ -590,7 +613,7 @@ section.block{margin-bottom:22px;}
         <div class="product-info">
           <p class="pname">קוקיז שוקולד חלב ואגוזים <span style="display:inline-block;font-size:11px;color:#fff;background:#d81b60;border-radius:20px;padding:1px 8px;vertical-align:middle">חדש!</span></p>
           <p class="pdesc">קוקיז חמאה עם שוקולד חלב, אגוזים וליבת שוקולד לבן.</p>
-          <p class="pprice">22 ש"ח ליחידה</p>
+          <p class="pprice">19 ש"ח ליחידה · 3 ב-55 ש"ח</p>
         </div>
         <div class="stepper">
           <button type="button" data-action="dec" data-product="cookieMilk" aria-label="הפחתת כמות קוקיז שוקולד חלב ואגוזים">−</button>
@@ -950,7 +973,8 @@ section.block{margin-bottom:22px;}
 (function(){
   var WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzd3oU3RBYeDIyzjAxTQBFQSgEGi9mq51pSVzOVYLV2cY2vzbplWxnUO0TtkCkg5fDg/exec";
   var PRICE_SINABON = 25, PRICE_BABKA = 55, PRICE_CRUMBLE = 34, PRICE_CORNFLAKES = 34,
-      PRICE_CRUMBLE_LOTUS = 34, PRICE_CRYSTAL = 39, PRICE_LEMON_TART = 38, PRICE_FRUIT_TRAY = 199, DELIVERY_FEE = 20;
+      PRICE_CRUMBLE_LOTUS = 34, PRICE_CRYSTAL = 39, PRICE_LEMON_TART = 38, PRICE_FRUIT_TRAY = 199, DELIVERY_FEE = 20,
+      PRICE_NEW_COOKIE = 19;
 
   var state = {
     sinabon: 0, sinabonFamily: 0, babka: 0, babkaAlmond: 0, crumble: 0, crumbleBueno: 0, crumbleNutella: 0, crumbleOreo: 0, cookieAmst: 0, cookieMilk: 0, bhMaple: 0, bhMarble: 0, bhChoc: 0, bhCinnamon: 0, bhVanLemon: 0, brownie: 0, truffleCocoa: 0, truffleCoconut: 0, trufflePistachio: 0, crystalRaffaello: 0, crystalWhite: 0, crystalNutella: 0, cornflakes: 0,
@@ -1037,6 +1061,21 @@ section.block{margin-bottom:22px;}
     document.getElementById('methodMazorLabel').style.opacity = '.5';
   }
 
+  function bestCrumbleCost(rem){
+    var bestC = null;
+    for(var q = 0; q <= Math.floor(rem / 4); q++){
+      var left = rem - q * 4, p = Math.floor(left / 2), singles = left - p * 2;
+      var cost = q * 110 + p * 60 + singles * PRICE_CRUMBLE;
+      if(!bestC || cost < bestC.cost) bestC = { cost: cost, quads: q, pairs: p };
+    }
+    return bestC;
+  }
+
+  function bestNewCookieCost(count){
+    var triples = Math.floor(count / 3), singles = count - triples * 3;
+    return { cost: triples * 55 + singles * PRICE_NEW_COOKIE, triples: triples };
+  }
+
   function calcDeals(){
     var crumbles = state.crumble + state.cornflakes + state.crumbleLotus + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo;
     var newCookies = state.cookieAmst + state.cookieMilk;
@@ -1044,29 +1083,32 @@ section.block{margin-bottom:22px;}
     var yeast = state.babka + state.babkaAlmond;
     var crystals = state.crystalMango + state.crystalBuono + state.crystalLotus + state.crystalMilkChoc + state.crystalTiramisu +
       state.crystalRaffaello + state.crystalWhite + state.crystalNutella;
-    // sinabon + crumbles: try every number of Friday boxes, the rest of the crumbles go in quads (4 for 110)
+    // sinabon + crumbles: try every number of Friday boxes, the rest of the crumbles go in quads (4 for 110) / pairs (2 for 60)
     var best = null;
     for(var b = 0; b <= Math.min(Math.floor(state.sinabon / 2), Math.floor(crumbles / 2)); b++){
-      var rem = crumbles - b * 2, q = Math.floor(rem / 4);
-      var cost = b * 99 + (state.sinabon - b * 2) * PRICE_SINABON + q * 110 + (rem % 4) * PRICE_CRUMBLE;
-      if(!best || cost < best.cost) best = { cost: cost, boxes: b, quads: q };
+      var rem = crumbles - b * 2, cc = bestCrumbleCost(rem);
+      var cost = b * 99 + (state.sinabon - b * 2) * PRICE_SINABON + cc.cost;
+      if(!best || cost < best.cost) best = { cost: cost, boxes: b, quads: cc.quads, pairs: cc.pairs };
     }
+    var nc = bestNewCookieCost(newCookies);
     var t = best.cost +
       Math.floor(yeast / 2) * 89 + (yeast % 2) * PRICE_BABKA +
       Math.floor(crystals / 2) * 69 + (crystals % 2) * PRICE_CRYSTAL +
       Math.floor(bach / 2) * 70 + (bach % 2) * 45 +
       state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
-      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + newCookies * 22;
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + nc.cost;
     var deals = [];
     function n(k){ return k > 1 ? k + ' × ' : ''; }
     if(best.boxes) deals.push(n(best.boxes) + 'מארז שישי (2 סינבון + 2 קראמבל) ב-99');
+    if(best.pairs) deals.push(n(best.pairs) + '2 קראמבל ב-60');
     if(best.quads) deals.push(n(best.quads) + 'רביעיית קראמבל ב-110');
+    if(nc.triples) deals.push(n(nc.triples) + '3 קוקיז ניו יורק ב-55');
     if(yeast >= 2) deals.push(n(Math.floor(yeast / 2)) + '2 עוגות שמרים ב-89');
     if(bach >= 2) deals.push(n(Math.floor(bach / 2)) + '2 בחושות ב-70');
     if(crystals >= 2) deals.push(n(Math.floor(crystals / 2)) + '2 קריסטליות ב-69');
     var full = state.sinabon * PRICE_SINABON + crumbles * PRICE_CRUMBLE + yeast * PRICE_BABKA + crystals * PRICE_CRYSTAL + bach * 45 +
       state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
-      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + newCookies * 22;
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + newCookies * PRICE_NEW_COOKIE;
     return { total: t, deals: deals, saved: full - t };
   }
 
