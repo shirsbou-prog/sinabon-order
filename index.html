@@ -884,6 +884,20 @@ section.block{margin-bottom:22px;}
           <button type="button" data-action="inc" data-product="fruitTray" aria-label="הוספת כמות מגש פירות">+</button>
         </div>
       </div>
+
+      <div class="product">
+        <img class="pimg" src="prod_placeholder_pink.png" alt="קובנה חמאה">
+        <div class="product-info">
+          <p class="pname">קובנה חמאה</p>
+          <p class="pdesc">קובנה חמאה 100% מדופפת עבודת יד, מומלץ לחמם לפני האכילה. קוטר 16.</p>
+          <p class="pprice">35 ש"ח ליחידה</p>
+        </div>
+        <div class="stepper">
+          <button type="button" data-action="dec" data-product="kubaneh" aria-label="הפחתת כמות קובנה חמאה">−</button>
+          <span class="qty" id="qtyKubaneh">0</span>
+          <button type="button" data-action="inc" data-product="kubaneh" aria-label="הוספת כמות קובנה חמאה">+</button>
+        </div>
+      </div>
     </section>
 
     <section class="block">
@@ -974,11 +988,11 @@ section.block{margin-bottom:22px;}
   var WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzd3oU3RBYeDIyzjAxTQBFQSgEGi9mq51pSVzOVYLV2cY2vzbplWxnUO0TtkCkg5fDg/exec";
   var PRICE_SINABON = 25, PRICE_BABKA = 55, PRICE_CRUMBLE = 34, PRICE_CORNFLAKES = 34,
       PRICE_CRUMBLE_LOTUS = 34, PRICE_CRYSTAL = 39, PRICE_LEMON_TART = 38, PRICE_FRUIT_TRAY = 199, DELIVERY_FEE = 20,
-      PRICE_NEW_COOKIE = 19;
+      PRICE_NEW_COOKIE = 19, PRICE_KUBANEH = 35;
 
   var state = {
     sinabon: 0, sinabonFamily: 0, babka: 0, babkaAlmond: 0, crumble: 0, crumbleBueno: 0, crumbleNutella: 0, crumbleOreo: 0, cookieAmst: 0, cookieMilk: 0, bhMaple: 0, bhMarble: 0, bhChoc: 0, bhCinnamon: 0, bhVanLemon: 0, brownie: 0, truffleCocoa: 0, truffleCoconut: 0, trufflePistachio: 0, crystalRaffaello: 0, crystalWhite: 0, crystalNutella: 0, cornflakes: 0,
-    crumbleLotus: 0, crystalMango: 0, crystalBuono: 0, crystalLotus: 0, crystalMilkChoc: 0, crystalTiramisu: 0, lemonTart: 0, fruitTray: 0,
+    crumbleLotus: 0, crystalMango: 0, crystalBuono: 0, crystalLotus: 0, crystalMilkChoc: 0, crystalTiramisu: 0, lemonTart: 0, fruitTray: 0, kubaneh: 0,
     method: 'pickup', orderDate: null
   };
 
@@ -1096,7 +1110,7 @@ section.block{margin-bottom:22px;}
       Math.floor(crystals / 2) * 69 + (crystals % 2) * PRICE_CRYSTAL +
       Math.floor(bach / 2) * 70 + (bach % 2) * 45 +
       state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
-      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + nc.cost;
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + state.kubaneh * PRICE_KUBANEH + nc.cost;
     var deals = [];
     function n(k){ return k > 1 ? k + ' × ' : ''; }
     if(best.boxes) deals.push(n(best.boxes) + 'מארז שישי (2 סינבון + 2 קראמבל) ב-99');
@@ -1108,7 +1122,7 @@ section.block{margin-bottom:22px;}
     if(crystals >= 2) deals.push(n(Math.floor(crystals / 2)) + '2 קריסטליות ב-69');
     var full = state.sinabon * PRICE_SINABON + crumbles * PRICE_CRUMBLE + yeast * PRICE_BABKA + crystals * PRICE_CRYSTAL + bach * 45 +
       state.brownie * 45 + (state.truffleCocoa + state.truffleCoconut + state.trufflePistachio) * 15 +
-      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + newCookies * PRICE_NEW_COOKIE;
+      state.lemonTart * PRICE_LEMON_TART + state.fruitTray * PRICE_FRUIT_TRAY + state.sinabonFamily * 55 + state.kubaneh * PRICE_KUBANEH + newCookies * PRICE_NEW_COOKIE;
     return { total: t, deals: deals, saved: full - t };
   }
 
@@ -1118,7 +1132,7 @@ section.block{margin-bottom:22px;}
     qtySinabonEl.textContent = state.sinabon;
     qtyBabkaEl.textContent = state.babka;
     qtyBabkaAlmondEl.textContent = state.babkaAlmond;
-    ['truffleCocoa', 'truffleCoconut', 'trufflePistachio', 'bhCinnamon', 'bhVanLemon', 'brownie', 'crystalRaffaello', 'crystalWhite', 'crystalNutella', 'crystalMilkChoc', 'sinabonFamily', 'crumbleBueno', 'crumbleNutella', 'crumbleOreo', 'cookieAmst', 'cookieMilk', 'bhMaple', 'bhMarble', 'bhChoc'].forEach(function(k){ document.getElementById('qty' + k.charAt(0).toUpperCase() + k.slice(1)).textContent = state[k]; });
+    ['truffleCocoa', 'truffleCoconut', 'trufflePistachio', 'bhCinnamon', 'bhVanLemon', 'brownie', 'crystalRaffaello', 'crystalWhite', 'crystalNutella', 'crystalMilkChoc', 'sinabonFamily', 'crumbleBueno', 'crumbleNutella', 'crumbleOreo', 'cookieAmst', 'cookieMilk', 'bhMaple', 'bhMarble', 'bhChoc', 'kubaneh'].forEach(function(k){ document.getElementById('qty' + k.charAt(0).toUpperCase() + k.slice(1)).textContent = state[k]; });
     qtyCrumbleEl.textContent = state.crumble;
     qtyCornflakesEl.textContent = state.cornflakes;
     qtyCrumbleLotusEl.textContent = state.crumbleLotus;
@@ -1180,7 +1194,7 @@ section.block{margin-bottom:22px;}
     if(state.orderDate === 'other' && !otherDateInput.value.trim()) return { msg: 'נא לציין לאיזה יום שישי ההזמנה', field: otherDateInput };
     var totalItems = state.truffleCocoa + state.truffleCoconut + state.trufflePistachio + state.bhCinnamon + state.bhVanLemon + state.brownie + state.crystalRaffaello + state.crystalWhite + state.crystalNutella + state.sinabonFamily + state.crumbleBueno + state.crumbleNutella + state.crumbleOreo + state.cookieAmst + state.cookieMilk + state.bhMaple + state.bhMarble + state.bhChoc +
       state.sinabon + state.babka + state.babkaAlmond + state.crumble + state.cornflakes +
-      state.crumbleLotus + state.crystalMango + state.crystalBuono + state.crystalLotus + state.crystalMilkChoc + state.crystalTiramisu + state.lemonTart + state.fruitTray;
+      state.crumbleLotus + state.crystalMango + state.crystalBuono + state.crystalLotus + state.crystalMilkChoc + state.crystalTiramisu + state.lemonTart + state.fruitTray + state.kubaneh;
     if(totalItems === 0) return { msg: 'צריך לבחור לפחות מוצר אחד' };
     if(state.fruitTray && state.method !== 'pickup') return { msg: 'מגש הפירות נאסף מהקונדיטוריה בלבד. נא לבחור איסוף מהקונדיטוריה' };
     if(!fullName) return { msg: 'נא למלא שם מלא' };
@@ -1245,7 +1259,7 @@ section.block{margin-bottom:22px;}
       qtyCrystalTiramisu: String(state.crystalTiramisu),
       qtyLemonTart: String(state.lemonTart),
       qtyFruitTray: String(state.fruitTray),
-      note: [state.cookieAmst ? state.cookieAmst + ' × קוקיז אמסטרדם' : '', state.cookieMilk ? state.cookieMilk + ' × קוקיז שוקולד חלב ואגוזים' : '', note].filter(Boolean).join(' | '),
+      note: [state.cookieAmst ? state.cookieAmst + ' × קוקיז אמסטרדם' : '', state.cookieMilk ? state.cookieMilk + ' × קוקיז שוקולד חלב ואגוזים' : '', state.kubaneh ? state.kubaneh + ' × קובנה חמאה' : '', note].filter(Boolean).join(' | '),
       total: String(total)
     });
 
@@ -1291,6 +1305,7 @@ section.block{margin-bottom:22px;}
     if(state.crystalTiramisu) lines.push(state.crystalTiramisu + ' × טירמיסו');
     if(state.lemonTart) lines.push(state.lemonTart + ' × טארט לימון');
     if(state.fruitTray) lines.push(state.fruitTray + ' × מגש פירות');
+    if(state.kubaneh) lines.push(state.kubaneh + ' × קובנה חמאה');
     var methodLine = state.method === 'delivery' ? 'משלוח עד הבית' : PLACES[state.method];
     var deals = calcDeals().deals;
     document.getElementById('orderSummaryCard').innerHTML =
